@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pizza Palace — Order Online</title>
+    <meta name="description" content="Order delicious pizzas online. Fresh ingredients, fast delivery, easy checkout.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">🍕</span>
+          <span class="brand-text">Pizza Palace</span>
+        </div>
+        <nav class="header-actions" aria-label="Primary">
+          <a href="#menu" class="link">Menu</a>
+          <a href="#order" class="button primary">Order Now</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="hero" class="hero">
+        <div class="hero-content">
+          <h1>Hot. Fresh. Fast.</h1>
+          <p>Build your perfect pizza with premium ingredients and get it delivered fast.</p>
+          <a href="#order" class="button primary">Start Your Order</a>
+        </div>
+      </section>
+
+      <section id="menu" class="menu">
+        <h2>Popular Picks</h2>
+        <div class="menu-grid" role="list">
+          <article class="menu-card" role="listitem">
+            <h3>Margherita</h3>
+            <p>Classic tomato sauce, fresh mozzarella, basil.</p>
+            <span class="pill">From $8</span>
+          </article>
+          <article class="menu-card" role="listitem">
+            <h3>Pepperoni</h3>
+            <p>Tomato sauce, mozzarella, pepperoni.</p>
+            <span class="pill">From $9</span>
+          </article>
+          <article class="menu-card" role="listitem">
+            <h3>Veggie</h3>
+            <p>Bell peppers, olives, onions, mushrooms.</p>
+            <span class="pill">From $9</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="order" class="order">
+        <h2>Build Your Pizza</h2>
+        <form id="order-form" novalidate>
+          <fieldset class="group">
+            <legend>Pizza Details</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span class="label">Size</span>
+                <select name="size" id="size" required>
+                  <option value="" disabled selected>Select size</option>
+                  <option value="small">Small (10") — $8</option>
+                  <option value="medium">Medium (12") — $10</option>
+                  <option value="large">Large (14") — $12</option>
+                </select>
+                <span class="error" data-error-for="size"></span>
+              </label>
+
+              <label class="field">
+                <span class="label">Crust</span>
+                <select name="crust" id="crust" required>
+                  <option value="" disabled selected>Select crust</option>
+                  <option value="thin">Thin</option>
+                  <option value="regular">Regular</option>
+                  <option value="stuffed">Stuffed +$3</option>
+                </select>
+                <span class="error" data-error-for="crust"></span>
+              </label>
+            </div>
+
+            <div class="toppings">
+              <span class="label">Toppings ($1.50 each)</span>
+              <div class="toppings-grid">
+                <label><input type="checkbox" name="toppings" value="pepperoni"> Pepperoni</label>
+                <label><input type="checkbox" name="toppings" value="mushrooms"> Mushrooms</label>
+                <label><input type="checkbox" name="toppings" value="onions"> Onions</label>
+                <label><input type="checkbox" name="toppings" value="sausage"> Sausage</label>
+                <label><input type="checkbox" name="toppings" value="bacon"> Bacon</label>
+                <label><input type="checkbox" name="toppings" value="extra-cheese"> Extra cheese</label>
+                <label><input type="checkbox" name="toppings" value="black-olives"> Black olives</label>
+                <label><input type="checkbox" name="toppings" value="green-peppers"> Green peppers</label>
+                <label><input type="checkbox" name="toppings" value="pineapple"> Pineapple</label>
+                <label><input type="checkbox" name="toppings" value="spinach"> Spinach</label>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span class="label">Quantity</span>
+                <input type="number" id="quantity" name="quantity" min="1" max="20" step="1" value="1" required>
+                <span class="error" data-error-for="quantity"></span>
+              </label>
+
+              <div class="field">
+                <span class="label">Service</span>
+                <div class="segmented">
+                  <label><input type="radio" name="service" value="pickup" checked> Pickup</label>
+                  <label><input type="radio" name="service" value="delivery"> Delivery +$3</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Customer</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span class="label">Full Name</span>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                <span class="error" data-error-for="name"></span>
+              </label>
+              <label class="field">
+                <span class="label">Phone</span>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                <span class="error" data-error-for="phone"></span>
+              </label>
+            </div>
+            <label class="field" data-delivery-only>
+              <span class="label">Address (for delivery)</span>
+              <input type="text" id="address" name="address" placeholder="123 Main St, City, ST 00000" aria-describedby="addressHelp">
+              <span id="addressHelp" class="help">Required only for delivery.</span>
+              <span class="error" data-error-for="address"></span>
+            </label>
+          </fieldset>
+
+          <div class="summary">
+            <div>
+              <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+              <div class="summary-line"><span>Delivery</span><span id="deliveryFee">$0.00</span></div>
+              <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
+            </div>
+            <button type="submit" class="button primary" id="submitBtn">Place Order</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="recent" class="recent">
+        <h2>Recent Orders</h2>
+        <div id="recentOrders" class="recent-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Pizza Palace. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <dialog id="confirmDialog" class="modal">
+      <form method="dialog" class="modal-card">
+        <h3>Order Confirmed 🎉</h3>
+        <div id="orderSummary" class="order-summary"></div>
+        <div class="modal-actions">
+          <button value="close" class="button">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+  </html>
